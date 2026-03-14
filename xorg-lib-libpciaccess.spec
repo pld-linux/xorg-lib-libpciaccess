@@ -67,6 +67,7 @@ Pakiet zawiera statyczną bibliotekę pciaccess.
 
 %build
 %meson \
+	%{!?with_static_libs:--default-library=shared} \
 	-Dpci-ids=/lib/hwdata \
 	-Dzlib=enabled
 
