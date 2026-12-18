@@ -5,12 +5,12 @@
 Summary:	libpciaccess library to access PCI bus and devices
 Summary(pl.UTF-8):	Biblioteka libpciaccess do dostępu do szyny i urządzeń PCI
 Name:		xorg-lib-libpciaccess
-Version:	0.19
+Version:	0.19.1
 Release:	1
 License:	MIT
 Group:		X11/Libraries
 Source0:	https://xorg.freedesktop.org/archive/individual/lib/libpciaccess-%{version}.tar.xz
-# Source0-md5:	0c11ea502b531e59563a9aa7979146fc
+# Source0-md5:	e9384702f6b0f25820523d6c88240177
 URL:		https://xorg.freedesktop.org/
 BuildRequires:	meson >= 0.48.0
 BuildRequires:	ninja >= 1.5
@@ -35,8 +35,8 @@ Biblioteka pciaccess daje ogólny dostep do szyny i urządzeń PCI.
 Summary:	Header files for pciaccess library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki pciaccess
 Group:		X11/Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	zlib-devel
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	zlib-devel%{?_isa}
 
 %description devel
 This package contains the header files needed to develop programs that
@@ -50,7 +50,7 @@ używających biblioteki pciaccess.
 Summary:	Static pciaccess library
 Summary(pl.UTF-8):	Biblioteka statyczna pciaccess
 Group:		X11/Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 This package contains the static pciaccess library.
@@ -87,12 +87,12 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc AUTHORS COPYING README.md
-%attr(755,root,root) %{_libdir}/libpciaccess.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libpciaccess.so.0
+%{_libdir}/libpciaccess.so.*.*.*
+%ghost %{_libdir}/libpciaccess.so.0
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libpciaccess.so
+%{_libdir}/libpciaccess.so
 %{_pkgconfigdir}/pciaccess.pc
 %{_includedir}/pciaccess.h
 
